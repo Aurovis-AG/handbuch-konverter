@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handbuch-konverter"
+version = "0.1.0"
+description = "PDF-Handbücher in eine Markdown-Wissensdatenbank für KI-Agenten umwandeln"
+requires-python = ">=3.11"
+dependencies = [
+  "pymupdf>=1.24",
+  "docling>=2.50",
+  "anthropic>=0.70",
+  "openai>=2.0",
+  "keyring>=25",
+  "streamlit>=1.40",
+  "pyyaml>=6",
+  "pydantic>=2",
+  "pandas>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+handbuch_konverter = ["templates/*.md", "assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: braucht Docling-Modelle (Download)", "live: echter API-Aufruf"]
+addopts = "-m 'not slow and not live'"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
